@@ -1,0 +1,2812 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NexusIT — Enterprise IT Services Portal</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & 8PX SPACING SYSTEM (LIGHT & DARK THEMES)
+       ========================================================================== */
+    :root {
+      /* Brand Palette — Navy, Royal Blue, Crisp White, Cool Gray */
+      --navy-950: #060D1A;
+      --navy-900: #0B162C;
+      --navy-800: #112240;
+      --navy-700: #1B325B;
+      --royal-700: #1D4ED8;
+      --royal-600: #2563EB;
+      --royal-500: #3B82F6;
+      --royal-100: #DBEAFE;
+      --royal-50: #EFF6FF;
+
+      /* Semantic Colors */
+      --success-700: #047857;
+      --success-600: #059669;
+      --success-100: #D1FAE5;
+      --warning-700: #B45309;
+      --warning-600: #D97706;
+      --warning-100: #FEF3C7;
+      --danger-700: #B91C1C;
+      --danger-600: #DC2626;
+      --danger-100: #FEE2E2;
+      --info-700: #0369A1;
+      --info-100: #E0F2FE;
+
+      /* Light Theme Surfaces & Text (WCAG AA/AAA) */
+      --bg-app: #F1F5F9;
+      --bg-surface: #FFFFFF;
+      --bg-surface-subtle: #F8FAFC;
+      --bg-surface-hover: #F1F5F9;
+      --bg-sidebar: #0B162C;
+      --bg-sidebar-hover: #152647;
+      --bg-sidebar-active: #1D4ED8;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --text-on-dark: #F8FAFC;
+      --text-sidebar: #CBD5E1;
+      --border-color: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08), 0 2px 4px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
+
+      /* 8px Spacing Scale */
+      --sp-1: 4px;
+      --sp-2: 8px;
+      --sp-3: 12px;
+      --sp-4: 16px;
+      --sp-5: 20px;
+      --sp-6: 24px;
+      --sp-8: 32px;
+      --sp-10: 40px;
+      --sp-12: 48px;
+
+      /* Radii & Layout */
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-xl: 16px;
+      --radius-full: 9999px;
+      --sidebar-w: 264px;
+      --header-h: 64px;
+
+      /* Typography */
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --transition: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #060D1A;
+      --bg-surface: #0F172A;
+      --bg-surface-subtle: #162033;
+      --bg-surface-hover: #1E293B;
+      --bg-sidebar: #091122;
+      --bg-sidebar-hover: #14223D;
+      --bg-sidebar-active: #2563EB;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border-color: #1E293B;
+      --border-strong: #334155;
+      --royal-50: rgba(37, 99, 235, 0.14);
+      --royal-100: rgba(37, 99, 235, 0.24);
+      --success-100: rgba(5, 150, 105, 0.2);
+      --success-700: #34D399;
+      --warning-100: rgba(217, 119, 6, 0.2);
+      --warning-700: #FBBF24;
+      --danger-100: rgba(220, 38, 38, 0.22);
+      --danger-700: #F87171;
+      --info-100: rgba(3, 105, 161, 0.22);
+      --info-700: #38BDF8;
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    /* ==========================================================================
+       2. BASE & RESET
+       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-primary);
+      background: var(--bg-app);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    a { color: var(--royal-600); text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--royal-500); outline-offset: 2px; }
+
+    /* ==========================================================================
+       3. APP SHELL (SIDEBAR + TOPBAR + MAIN)
+       ========================================================================== */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      color: var(--text-on-dark);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 40;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform var(--transition);
+    }
+    .sidebar-brand {
+      height: var(--header-h);
+      padding: 0 var(--sp-5);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45);
+      flex-shrink: 0;
+    }
+    .sidebar-close-btn {
+      display: none;
+      color: var(--text-sidebar);
+      padding: var(--sp-2);
+      border-radius: var(--radius-md);
+    }
+    .sidebar-nav {
+      flex: 1;
+      padding: var(--sp-4) var(--sp-3);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nav-section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #64748B;
+      padding: var(--sp-3) var(--sp-3) var(--sp-1);
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+      width: 100%;
+      padding: 10px var(--sp-3);
+      border-radius: var(--radius-md);
+      color: var(--text-sidebar);
+      font-weight: 500;
+      font-size: 14px;
+      text-align: left;
+      transition: background var(--transition), color var(--transition);
+    }
+    .nav-item:hover {
+      background: var(--bg-sidebar-hover);
+      color: #FFFFFF;
+    }
+    .nav-item.active {
+      background: var(--bg-sidebar-active);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+    }
+    .nav-item svg { width: 18px; height: 18px; flex-shrink: 0; opacity: 0.9; }
+    .nav-badge {
+      margin-left: auto;
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+    }
+    .nav-item.active .nav-badge {
+      background: rgba(255, 255, 255, 0.24);
+    }
+    .sidebar-footer {
+      padding: var(--sp-4);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .demo-pill {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-2);
+      padding: var(--sp-2) var(--sp-3);
+      border-radius: var(--radius-md);
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      color: #93C5FD;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .demo-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #3B82F6;
+      flex-shrink: 0;
+    }
+
+    /* Backdrop for mobile sidebar */
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 13, 26, 0.6);
+      z-index: 35;
+      backdrop-filter: blur(2px);
+    }
+    .sidebar-backdrop.open { display: block; }
+
+    /* Main Column */
+    .main-wrapper {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    /* Top Header */
+    .topbar {
+      height: var(--header-h);
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0 var(--sp-6);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-4);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+      flex: 1;
+      min-width: 0;
+    }
+    .mobile-menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+    .global-search-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 440px;
+    }
+    .global-search-wrap svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .global-search-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 var(--sp-4) 0 38px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface-subtle);
+      color: var(--text-primary);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .global-search-input:focus {
+      outline: none;
+      border-color: var(--royal-600);
+      background: var(--bg-surface);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+    .global-search-results {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      max-height: 360px;
+      overflow-y: auto;
+      z-index: 50;
+      display: none;
+    }
+    .global-search-results.open { display: block; }
+    .search-result-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-3);
+      width: 100%;
+      padding: var(--sp-3) var(--sp-4);
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .search-result-item:last-child { border-bottom: none; }
+    .search-result-item:hover { background: var(--bg-surface-hover); }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-2);
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+    }
+    .icon-btn:hover {
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
+    }
+    .icon-btn svg { width: 18px; height: 18px; }
+    .notif-dot {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: var(--radius-full);
+      background: var(--danger-600);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--bg-surface);
+    }
+
+    .user-menu-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-2);
+      padding: 4px 10px 4px 4px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      transition: background var(--transition);
+    }
+    .user-menu-btn:hover { background: var(--bg-surface-hover); }
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy-800), var(--royal-600));
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .user-meta-text {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      line-height: 1.2;
+    }
+    .user-meta-name { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+    .user-meta-role { font-size: 11px; color: var(--text-muted); }
+
+    /* Popover Panels (Notifications & User Menu) */
+    .popover-anchor { position: relative; }
+    .popover-panel {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 340px;
+      max-width: calc(100vw - 24px);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      z-index: 60;
+      display: none;
+      overflow: hidden;
+    }
+    .popover-panel.open { display: block; }
+    .popover-header {
+      padding: var(--sp-3) var(--sp-4);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+    }
+    .popover-list { max-height: 320px; overflow-y: auto; }
+    .notif-item {
+      display: flex;
+      gap: var(--sp-3);
+      padding: var(--sp-3) var(--sp-4);
+      border-bottom: 1px solid var(--border-color);
+      width: 100%;
+      text-align: left;
+      transition: background var(--transition);
+    }
+    .notif-item:hover { background: var(--bg-surface-hover); }
+    .notif-item.unread { background: var(--royal-50); }
+    .notif-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--royal-600);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+    .notif-item:not(.unread) .notif-indicator { background: transparent; }
+
+    /* Main Content Container */
+    .main-content {
+      flex: 1;
+      padding: var(--sp-6);
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .screen { display: none; animation: fadeSlideIn 180ms ease-out; }
+    .screen.active { display: block; }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       4. REUSABLE ENTERPRISE COMPONENTS (CARDS, BUTTONS, BADGES, TABLES, FORMS)
+       ========================================================================== */
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-4);
+      margin-bottom: var(--sp-6);
+    }
+    .page-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+    .page-subtitle {
+      margin: 4px 0 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--sp-2);
+      height: 40px;
+      padding: 0 var(--sp-4);
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 13px;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .btn-sm { height: 32px; padding: 0 var(--sp-3); font-size: 12px; }
+    .btn-primary {
+      background: var(--royal-600);
+      color: #FFFFFF;
+      box-shadow: 0 1px 2px rgba(37, 99, 235, 0.3);
+    }
+    .btn-primary:hover { background: var(--royal-700); }
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-secondary:hover { background: var(--bg-surface-hover); }
+    .btn-ghost {
+      color: var(--text-secondary);
+      padding: 0 var(--sp-3);
+    }
+    .btn-ghost:hover { background: var(--bg-surface-hover); color: var(--text-primary); }
+    .btn-danger {
+      background: var(--danger-600);
+      color: #FFFFFF;
+    }
+    .btn-danger:hover { background: var(--danger-700); }
+    .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+    }
+    .card-header {
+      padding: var(--sp-4) var(--sp-5);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-3);
+    }
+    .card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .card-body { padding: var(--sp-5); }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--sp-4);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--sp-4);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--sp-4);
+    }
+    .grid-dashboard-main {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: var(--sp-4);
+      margin-top: var(--sp-4);
+    }
+    .grid-detail {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: var(--sp-6);
+      align-items: start;
+    }
+
+    /* KPI Card */
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: var(--sp-5);
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .kpi-label { font-size: 13px; font-weight: 500; color: var(--text-secondary); }
+    .kpi-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .kpi-icon svg { width: 18px; height: 18px; }
+    .kpi-value { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+    .kpi-trend { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .badge-blue { background: var(--royal-100); color: var(--royal-700); }
+    .badge-green { background: var(--success-100); color: var(--success-700); }
+    .badge-amber { background: var(--warning-100); color: var(--warning-700); }
+    .badge-red { background: var(--danger-100); color: var(--danger-700); }
+    .badge-info { background: var(--info-100); color: var(--info-700); }
+    .badge-gray { background: var(--bg-surface-hover); color: var(--text-secondary); border: 1px solid var(--border-color); }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-3);
+      margin-bottom: var(--sp-5);
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-2);
+    }
+    .pill-btn {
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      transition: all var(--transition);
+    }
+    .pill-btn:hover { background: var(--bg-surface-hover); color: var(--text-primary); }
+    .pill-btn.active {
+      background: var(--royal-600);
+      color: #FFFFFF;
+      border-color: var(--royal-600);
+    }
+
+    /* Form Controls */
+    .form-group { margin-bottom: var(--sp-4); }
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--royal-600);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+    .form-control.is-invalid { border-color: var(--danger-600); }
+    .form-error { font-size: 12px; color: var(--danger-600); margin-top: 4px; display: none; }
+    .form-error.visible { display: block; }
+    textarea.form-control { min-height: 104px; resize: vertical; }
+
+    /* Tables */
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+    th {
+      padding: 12px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      background: var(--bg-surface-subtle);
+      border-bottom: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+    th.sortable { cursor: pointer; user-select: none; }
+    th.sortable:hover { color: var(--text-primary); }
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: middle;
+    }
+    tr.clickable-row { cursor: pointer; transition: background var(--transition); }
+    tr.clickable-row:hover { background: var(--bg-surface-hover); }
+
+    /* ==========================================================================
+       5. SCREEN-SPECIFIC STYLES
+       ========================================================================== */
+    /* Dashboard Welcome Banner */
+    .welcome-banner {
+      background: linear-gradient(125deg, var(--navy-900) 0%, var(--navy-700) 55%, var(--royal-700) 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-xl);
+      padding: var(--sp-6);
+      margin-bottom: var(--sp-6);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-4);
+      box-shadow: var(--shadow-md);
+    }
+    .welcome-banner h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    .welcome-banner p { margin: 6px 0 0; color: #CBD5E1; font-size: 14px; }
+    .welcome-actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+
+    /* Quick Actions */
+    .quick-action-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+      width: 100%;
+      padding: var(--sp-3);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface-subtle);
+      text-align: left;
+      transition: all var(--transition);
+    }
+    .quick-action-btn:hover {
+      border-color: var(--royal-500);
+      background: var(--royal-50);
+      transform: translateX(2px);
+    }
+
+    /* Service Catalog Cards */
+    .service-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: var(--sp-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .service-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--royal-500);
+    }
+    .service-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--sp-3);
+    }
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: var(--royal-50);
+      color: var(--royal-600);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .service-icon svg { width: 22px; height: 22px; }
+    .service-card-footer {
+      margin-top: auto;
+      padding-top: var(--sp-3);
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-2);
+    }
+
+    /* Multi-step Wizard (Screen 03) */
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+      margin-bottom: var(--sp-6);
+      padding: var(--sp-4) var(--sp-5);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+    }
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-2);
+      flex: 1;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 13px;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    .step-item.active { color: var(--royal-600); font-weight: 600; }
+    .step-item.active .step-num {
+      background: var(--royal-600);
+      border-color: var(--royal-600);
+      color: #FFFFFF;
+    }
+    .step-item.done { color: var(--success-600); }
+    .step-item.done .step-num {
+      background: var(--success-600);
+      border-color: var(--success-600);
+      color: #FFFFFF;
+    }
+    .step-divider { height: 2px; flex: 0.4; background: var(--border-color); }
+
+    .dropzone {
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: var(--sp-6);
+      text-align: center;
+      background: var(--bg-surface-subtle);
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .dropzone:hover { border-color: var(--royal-600); background: var(--royal-50); }
+    .attachment-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-subtle);
+      border: 1px solid var(--border-color);
+      margin-top: var(--sp-2);
+      font-size: 13px;
+    }
+
+    /* Timeline (Screen 05) */
+    .timeline {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--sp-2);
+      padding: var(--sp-4) 0;
+      position: relative;
+    }
+    .timeline-step {
+      flex: 1;
+      text-align: center;
+      position: relative;
+    }
+    .timeline-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      margin: 0 auto var(--sp-2);
+      background: var(--bg-surface-subtle);
+      border: 2px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .timeline-step.completed .timeline-dot {
+      background: var(--success-600);
+      border-color: var(--success-600);
+      color: #FFFFFF;
+    }
+    .timeline-step.current .timeline-dot {
+      background: var(--royal-600);
+      border-color: var(--royal-600);
+      color: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+    }
+
+    /* Comments */
+    .comment-item {
+      display: flex;
+      gap: var(--sp-3);
+      padding: var(--sp-4) 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .comment-item:last-child { border-bottom: none; }
+    .comment-bubble {
+      flex: 1;
+      background: var(--bg-surface-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: var(--sp-3) var(--sp-4);
+    }
+
+    /* FAQ Accordion & KB */
+    .faq-item {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      margin-bottom: var(--sp-2);
+      overflow: hidden;
+    }
+    .faq-trigger {
+      width: 100%;
+      padding: var(--sp-4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+      text-align: left;
+    }
+    .faq-body {
+      display: none;
+      padding: 0 var(--sp-4) var(--sp-4);
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border-color);
+      padding-top: var(--sp-3);
+    }
+    .faq-item.open .faq-body { display: block; }
+
+    /* Admin Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-2);
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: var(--sp-5);
+      padding-bottom: var(--sp-2);
+    }
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .tab-btn:hover { background: var(--bg-surface-hover); color: var(--text-primary); }
+    .tab-btn.active { background: var(--royal-50); color: var(--royal-600); }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+      background: var(--border-strong);
+      border-radius: var(--radius-full);
+      transition: background var(--transition);
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      transition: transform var(--transition);
+    }
+    .switch input:checked + .slider { background: var(--royal-600); }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 13, 26, 0.6);
+      backdrop-filter: blur(3px);
+      z-index: 80;
+      align-items: center;
+      justify-content: center;
+      padding: var(--sp-4);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-dialog {
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-header {
+      padding: var(--sp-4) var(--sp-5);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-body { padding: var(--sp-5); overflow-y: auto; }
+    .modal-footer {
+      padding: var(--sp-4) var(--sp-5);
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--sp-2);
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-2);
+      max-width: calc(100vw - 32px);
+    }
+    .toast {
+      background: var(--navy-900);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      border-left: 4px solid var(--royal-500);
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+      animation: fadeSlideIn 180ms ease-out;
+    }
+    .toast.success { border-left-color: var(--success-600); }
+    .toast.error { border-left-color: var(--danger-600); }
+
+    /* ==========================================================================
+       6. RESPONSIVE BREAKPOINTS (TABLET & MOBILE 390PX)
+       ========================================================================== */
+    @media (max-width: 1100px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-dashboard-main, .grid-detail { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 820px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-close-btn { display: inline-flex; }
+      .main-wrapper { margin-left: 0; }
+      .mobile-menu-btn { display: inline-flex; }
+      .topbar { padding: 0 var(--sp-4); }
+      .main-content { padding: var(--sp-4); }
+      .user-meta-text { display: none; }
+    }
+    @media (max-width: 600px) {
+      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .stepper { flex-direction: column; align-items: flex-start; }
+      .step-divider { display: none; }
+      .timeline { flex-direction: column; align-items: flex-start; gap: var(--sp-3); }
+      .timeline-step { display: flex; align-items: center; gap: var(--sp-3); text-align: left; }
+      .timeline-dot { margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="toggleMobileSidebar(false)"></div>
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-logo">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <span>NexusIT Portal</span>
+        </div>
+        <button class="sidebar-close-btn" onclick="toggleMobileSidebar(false)" aria-label="Close navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Workspace</div>
+        <button class="nav-item active" data-screen="dashboard" onclick="navigateTo('dashboard')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-screen="catalog" onclick="navigateTo('catalog')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          <span>Service Catalog</span>
+        </button>
+        <button class="nav-item" data-screen="new-request" onclick="navigateTo('new-request')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          <span>New Service Request</span>
+        </button>
+
+        <div class="nav-section-label">Support & Knowledge</div>
+        <button class="nav-item" data-screen="tickets" onclick="navigateTo('tickets')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Support Tickets</span>
+          <span class="nav-badge" id="navOpenBadge">0</span>
+        </button>
+        <button class="nav-item" data-screen="ticket-detail" onclick="navigateTo('ticket-detail')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Ticket Details</span>
+        </button>
+        <button class="nav-item" data-screen="kb" onclick="navigateTo('kb')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Knowledge Base</span>
+        </button>
+
+        <div class="nav-section-label">Administration</div>
+        <button class="nav-item" data-screen="admin" onclick="navigateTo('admin')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Admin Dashboard</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="demo-pill" title="All data is stored locally in your browser">
+          <span class="demo-dot"></span>
+          <span>Demo Mode • Offline Ready</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <div class="main-wrapper">
+      <!-- TOP HEADER -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" onclick="toggleMobileSidebar(true)" aria-label="Open navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+
+          <div class="global-search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="globalSearchInput" type="search" class="global-search-input" placeholder="Search tickets, services, or help articles..." aria-label="Global Search" oninput="handleGlobalSearch(this.value)" />
+            <div id="globalSearchResults" class="global-search-results" role="listbox"></div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="icon-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle Light and Dark Theme" title="Toggle Light/Dark Theme">
+            <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+
+          <div class="popover-anchor">
+            <button class="icon-btn" onclick="togglePopover('notifPopover')" aria-label="Notifications">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="notif-dot" id="notifBadge">3</span>
+            </button>
+            <div id="notifPopover" class="popover-panel" role="dialog" aria-label="Notifications">
+              <div class="popover-header">
+                <span>Notifications</span>
+                <button class="btn btn-ghost btn-sm" onclick="markAllNotificationsRead()">Mark all read</button>
+              </div>
+              <div id="notifList" class="popover-list"></div>
+            </div>
+          </div>
+
+          <div class="popover-anchor">
+            <button class="user-menu-btn" onclick="togglePopover('userPopover')" aria-label="User Profile Menu">
+              <span class="avatar">AM</span>
+              <span class="user-meta-text">
+                <span class="user-meta-name">Alex Morgan</span>
+                <span class="user-meta-role">IT Operations Lead</span>
+              </span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div id="userPopover" class="popover-panel" style="width: 240px;">
+              <div class="popover-header"><span>Alex Morgan</span><span class="badge badge-blue">Admin</span></div>
+              <div style="padding: 8px;">
+                <button class="nav-item" style="color: var(--text-primary);" onclick="navigateTo('tickets'); closeAllPopovers();">My Support Tickets</button>
+                <button class="nav-item" style="color: var(--text-primary);" onclick="navigateTo('admin'); closeAllPopovers();">Portal Settings</button>
+                <button class="nav-item" style="color: var(--danger-600);" onclick="resetDemoData(); closeAllPopovers();">Reset Demo Data</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN SCREENS -->
+      <main class="main-content">
+
+        <!-- ================================================================
+             SCREEN 01 — DASHBOARD
+             ================================================================ -->
+        <section id="screen-dashboard" class="screen active" aria-labelledby="dashHeading">
+          <div class="welcome-banner">
+            <div>
+              <h1 id="dashHeading">Welcome back, Alex Morgan</h1>
+              <p>Enterprise IT Service Desk • Demo Environment (all changes saved locally)</p>
+            </div>
+            <div class="welcome-actions">
+              <button class="btn btn-secondary" style="background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.25);" onclick="navigateTo('catalog')">Browse Services</button>
+              <button class="btn btn-primary" onclick="navigateTo('new-request')">+ New Service Request</button>
+            </div>
+          </div>
+
+          <!-- KPI Row -->
+          <div class="grid-4" id="dashboardKpis"></div>
+
+          <!-- Charts & Quick Actions -->
+          <div class="grid-dashboard-main">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Weekly Ticket Volume & Resolution</h2>
+                <span class="badge badge-gray">Last 7 Days</span>
+              </div>
+              <div class="card-body">
+                <div id="weeklyVolumeChart" style="width: 100%; overflow: hidden;"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Status Breakdown</h2>
+                <span class="badge badge-blue" id="slaRateBadge">96.4% SLA</span>
+              </div>
+              <div class="card-body" style="display: flex; flex-direction: column; align-items: center; gap: 16px;">
+                <div id="statusDonutChart"></div>
+                <div id="statusLegend" style="width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-dashboard-main">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Recent Activity & Tickets</h2>
+                <button class="btn btn-ghost btn-sm" onclick="navigateTo('tickets')">View All →</button>
+              </div>
+              <div class="card-body" style="padding: 0;">
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Ticket ID</th>
+                        <th>Subject</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Updated</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dashboardRecentTickets"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Quick Service Actions</h2>
+              </div>
+              <div class="card-body" style="display: flex; flex-direction: column; gap: 10px;">
+                <button class="quick-action-btn" onclick="startQuickRequest('Hardware', 'MacBook Pro Workstation')">
+                  <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+                  <div><div style="font-weight: 600;">Request New Laptop</div><div style="font-size: 12px; color: var(--text-muted);">Standard 2-day fulfillment</div></div>
+                </button>
+                <button class="quick-action-btn" onclick="startQuickRequest('Networking', 'Corporate VPN Access')">
+                  <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+                  <div><div style="font-weight: 600;">VPN & Remote Access</div><div style="font-size: 12px; color: var(--text-muted);">Automated MFA provisioning</div></div>
+                </button>
+                <button class="quick-action-btn" onclick="startQuickRequest('Software', 'Enterprise SaaS License')">
+                  <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+                  <div><div style="font-weight: 600;">Software License</div><div style="font-size: 12px; color: var(--text-muted);">Figma, JetBrains, Adobe CC</div></div>
+                </button>
+                <button class="quick-action-btn" onclick="startQuickRequest('Technical Support', 'Password & MFA Reset')">
+                  <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></div>
+                  <div><div style="font-weight: 600;">Reset SSO / MFA Token</div><div style="font-size: 12px; color: var(--text-muted);">Priority 1-hour SLA</div></div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SCREEN 02 — SERVICE CATALOG
+             ================================================================ -->
+        <section id="screen-catalog" class="screen" aria-labelledby="catalogHeading">
+          <div class="page-header">
+            <div>
+              <h1 id="catalogHeading" class="page-title">IT Service Catalog</h1>
+              <p class="page-subtitle">Browse pre-approved enterprise hardware, software, access, and support offerings.</p>
+            </div>
+            <button class="btn btn-primary" onclick="navigateTo('new-request')">+ Custom Request</button>
+          </div>
+
+          <div class="filter-bar">
+            <div class="pill-group" id="catalogCategoryPills"></div>
+            <div style="min-width: 260px; flex: 0 1 320px;">
+              <input id="catalogSearchInput" type="search" class="form-control" placeholder="Filter services by name or keyword..." oninput="renderCatalog()" aria-label="Filter catalog services" />
+            </div>
+          </div>
+
+          <div class="grid-3" id="catalogGrid"></div>
+        </section>
+
+        <!-- ================================================================
+             SCREEN 03 — NEW SERVICE REQUEST (MULTI-STEP WIZARD)
+             ================================================================ -->
+        <section id="screen-new-request" class="screen" aria-labelledby="reqHeading">
+          <div class="page-header">
+            <div>
+              <h1 id="reqHeading" class="page-title">New Service Request</h1>
+              <p class="page-subtitle">Submit a structured IT request or incident ticket with SLA tracking.</p>
+            </div>
+          </div>
+
+          <div class="stepper" role="tablist" aria-label="Request Steps">
+            <div class="step-item active" id="stepInd1"><span class="step-num">1</span><span>Category & Service</span></div>
+            <div class="step-divider"></div>
+            <div class="step-item" id="stepInd2"><span class="step-num">2</span><span>Details & Attachments</span></div>
+            <div class="step-divider"></div>
+            <div class="step-item" id="stepInd3"><span class="step-num">3</span><span>Review & Submit</span></div>
+          </div>
+
+          <div class="card" style="max-width: 820px;">
+            <div class="card-body">
+              <!-- Step 1 -->
+              <div id="reqStep1">
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="reqCategory">Service Category *</label>
+                    <select id="reqCategory" class="form-control" onchange="onReqCategoryChange()">
+                      <option value="">Select category...</option>
+                      <option value="Hardware">Hardware</option>
+                      <option value="Software">Software</option>
+                      <option value="Networking">Networking</option>
+                      <option value="Access">Access & Identity</option>
+                      <option value="Technical Support">Technical Support</option>
+                    </select>
+                    <div class="form-error" id="errCategory">Please select a service category.</div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="reqServiceName">Specific Service / Item *</label>
+                    <input id="reqServiceName" type="text" class="form-control" placeholder="e.g., MacBook Pro 14-inch or VPN Access" />
+                    <div class="form-error" id="errServiceName">Please specify the service or item.</div>
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="reqDepartment">Department / Cost Center</label>
+                    <select id="reqDepartment" class="form-control">
+                      <option value="Engineering">Engineering (CC-410)</option>
+                      <option value="Product & Design">Product & Design (CC-205)</option>
+                      <option value="Finance & Legal">Finance & Legal (CC-110)</option>
+                      <option value="Sales & Marketing">Sales & Marketing (CC-330)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="reqPriority">Business Priority *</label>
+                    <select id="reqPriority" class="form-control">
+                      <option value="Low">Low — Standard queue (5 days)</option>
+                      <option value="Medium" selected>Medium — Normal SLA (48 hours)</option>
+                      <option value="High">High — Urgent impact (8 hours)</option>
+                      <option value="Critical">Critical — System outage (2 hours)</option>
+                    </select>
+                  </div>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 16px;">
+                  <button class="btn btn-primary" onclick="goReqStep(2)">Continue to Details →</button>
+                </div>
+              </div>
+
+              <!-- Step 2 -->
+              <div id="reqStep2" style="display: none;">
+                <div class="form-group">
+                  <label class="form-label" for="reqSubject">Request Summary / Subject *</label>
+                  <input id="reqSubject" type="text" class="form-control" placeholder="Concise summary of what you need..." />
+                  <div class="form-error" id="errSubject">Subject must be at least 5 characters.</div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="reqDescription">Detailed Description & Business Justification *</label>
+                  <textarea id="reqDescription" class="form-control" placeholder="Describe the issue, required access level, or delivery location..."></textarea>
+                  <div class="form-error" id="errDescription">Please provide at least 15 characters of detail.</div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Attachments (Screenshots, Approval PDFs, Logs)</label>
+                  <div class="dropzone" onclick="document.getElementById('reqFileInput').click()">
+                    <input id="reqFileInput" type="file" multiple style="display: none;" onchange="handleReqFiles(this.files)" />
+                    <div style="font-weight: 600; color: var(--royal-600);">Click to attach files</div>
+                    <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Demo mode stores file names & sizes locally (PNG, PDF, LOG, TXT)</div>
+                  </div>
+                  <div id="reqAttachmentList"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; gap: 12px; margin-top: 16px;">
+                  <button class="btn btn-secondary" onclick="goReqStep(1)">← Back</button>
+                  <button class="btn btn-primary" onclick="goReqStep(3)">Review Request →</button>
+                </div>
+              </div>
+
+              <!-- Step 3 -->
+              <div id="reqStep3" style="display: none;">
+                <h3 style="margin-top: 0;">Review Your Request</h3>
+                <div id="reqReviewSummary" style="background: var(--bg-surface-subtle); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 16px; display: grid; gap: 12px;"></div>
+                <div style="display: flex; justify-content: space-between; gap: 12px; margin-top: 20px;">
+                  <button class="btn btn-secondary" onclick="goReqStep(2)">← Edit Details</button>
+                  <button class="btn btn-primary" onclick="submitNewRequest()">Submit Service Request</button>
+                </div>
+              </div>
+
+              <!-- Confirmation -->
+              <div id="reqConfirmation" style="display: none; text-align: center; padding: 24px 12px;">
+                <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--success-100); color: var(--success-700); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px;">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <h2 style="margin: 0;">Request Submitted Successfully</h2>
+                <p id="reqConfirmText" style="color: var(--text-secondary); margin: 8px 0 20px;"></p>
+                <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+                  <button class="btn btn-primary" id="viewCreatedTicketBtn">View Ticket Details</button>
+                  <button class="btn btn-secondary" onclick="resetNewRequestForm()">Submit Another Request</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SCREEN 04 — SUPPORT TICKETS
+             ================================================================ -->
+        <section id="screen-tickets" class="screen" aria-labelledby="ticketsHeading">
+          <div class="page-header">
+            <div>
+              <h1 id="ticketsHeading" class="page-title">Support Tickets</h1>
+              <p class="page-subtitle">Track, filter, sort, and manage all active and resolved IT service tickets.</p>
+            </div>
+            <button class="btn btn-primary" onclick="navigateTo('new-request')">+ Create Ticket</button>
+          </div>
+
+          <div class="card">
+            <div class="card-header" style="flex-wrap: wrap;">
+              <div style="display: flex; flex-wrap: wrap; gap: 10px; flex: 1;">
+                <input id="ticketSearchInput" type="search" class="form-control" style="max-width: 260px;" placeholder="Search ID, subject, assignee..." oninput="ticketPage=1; renderTicketsTable()" aria-label="Search tickets" />
+                <select id="ticketStatusFilter" class="form-control" style="max-width: 170px;" onchange="ticketPage=1; renderTicketsTable()" aria-label="Filter by status">
+                  <option value="All">All Statuses</option>
+                  <option value="Open">Open</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Pending Approval">Pending Approval</option>
+                  <option value="Resolved">Resolved</option>
+                </select>
+                <select id="ticketPriorityFilter" class="form-control" style="max-width: 160px;" onchange="ticketPage=1; renderTicketsTable()" aria-label="Filter by priority">
+                  <option value="All">All Priorities</option>
+                  <option value="Critical">Critical</option>
+                  <option value="High">High</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </div>
+              <span id="ticketCountLabel" style="font-size: 13px; color: var(--text-muted);"></span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="sortable" onclick="sortTickets('id')">Ticket ID ↕</th>
+                    <th>Subject</th>
+                    <th class="sortable" onclick="sortTickets('category')">Category ↕</th>
+                    <th class="sortable" onclick="sortTickets('priority')">Priority ↕</th>
+                    <th class="sortable" onclick="sortTickets('status')">Status ↕</th>
+                    <th>Assignee</th>
+                    <th class="sortable" onclick="sortTickets('updated')">Updated ↕</th>
+                  </tr>
+                </thead>
+                <tbody id="ticketsTableBody"></tbody>
+              </table>
+            </div>
+            <div class="card-header" style="border-top: 1px solid var(--border-color); border-bottom: none;">
+              <span id="paginationInfo" style="font-size: 13px; color: var(--text-muted);"></span>
+              <div style="display: flex; gap: 8px;">
+                <button class="btn btn-secondary btn-sm" id="prevPageBtn" onclick="changeTicketPage(-1)">← Prev</button>
+                <button class="btn btn-secondary btn-sm" id="nextPageBtn" onclick="changeTicketPage(1)">Next →</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SCREEN 05 — TICKET DETAILS
+             ================================================================ -->
+        <section id="screen-ticket-detail" class="screen" aria-labelledby="detailHeading">
+          <div class="page-header">
+            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+              <button class="btn btn-secondary btn-sm" onclick="navigateTo('tickets')">← All Tickets</button>
+              <h1 id="detailHeading" class="page-title">Ticket Details</h1>
+              <span id="detailIdBadge" class="badge badge-blue"></span>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn btn-secondary btn-sm" onclick="quickResolveSelectedTicket()">Mark Resolved</button>
+            </div>
+          </div>
+
+          <div class="grid-detail">
+            <!-- Left Column -->
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+              <div class="card">
+                <div class="card-header">
+                  <h2 class="card-title" id="detailSubject"></h2>
+                  <span id="detailStatusBadge"></span>
+                </div>
+                <div class="card-body">
+                  <p id="detailDescription" style="margin-top: 0; color: var(--text-secondary);"></p>
+                  <div style="margin-top: 20px;">
+                    <div style="font-size: 12px; font-weight: 600; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px;">Status Timeline</div>
+                    <div class="timeline" id="detailTimeline"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h2 class="card-title">Comments & Activity History</h2>
+                </div>
+                <div class="card-body">
+                  <div id="detailComments"></div>
+                  <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border-color);">
+                    <label class="form-label" for="newCommentInput">Add Reply or Internal Note</label>
+                    <textarea id="newCommentInput" class="form-control" placeholder="Write an update for the requester or support team..."></textarea>
+                    <div style="display: flex; justify-content: flex-end; margin-top: 10px;">
+                      <button class="btn btn-primary btn-sm" onclick="postTicketComment()">Post Reply</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column -->
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+              <div class="card">
+                <div class="card-header"><h2 class="card-title">Ticket Properties</h2></div>
+                <div class="card-body" style="display: flex; flex-direction: column; gap: 14px;">
+                  <div>
+                    <label class="form-label" for="detailStatusSelect">Update Status</label>
+                    <select id="detailStatusSelect" class="form-control" onchange="updateSelectedTicketField('status', this.value)">
+                      <option value="Open">Open</option>
+                      <option value="In Progress">In Progress</option>
+                      <option value="Pending Approval">Pending Approval</option>
+                      <option value="Resolved">Resolved</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="form-label" for="detailPrioritySelect">Priority Level</label>
+                    <select id="detailPrioritySelect" class="form-control" onchange="updateSelectedTicketField('priority', this.value)">
+                      <option value="Low">Low</option>
+                      <option value="Medium">Medium</option>
+                      <option value="High">High</option>
+                      <option value="Critical">Critical</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="form-label" for="detailAssigneeSelect">Assigned Support Agent</label>
+                    <select id="detailAssigneeSelect" class="form-control" onchange="updateSelectedTicketField('assignee', this.value)"></select>
+                  </div>
+                  <div style="font-size: 13px; color: var(--text-secondary); padding-top: 8px; border-top: 1px solid var(--border-color);">
+                    <div><strong>Category:</strong> <span id="detailCategory"></span></div>
+                    <div style="margin-top: 4px;"><strong>Requester:</strong> <span id="detailRequester"></span></div>
+                    <div style="margin-top: 4px;"><strong>Last Updated:</strong> <span id="detailUpdated"></span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header"><h2 class="card-title">Attachments</h2></div>
+                <div class="card-body">
+                  <div id="detailAttachments"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SCREEN 06 — KNOWLEDGE BASE
+             ================================================================ -->
+        <section id="screen-kb" class="screen" aria-labelledby="kbHeading">
+          <div class="page-header">
+            <div>
+              <h1 id="kbHeading" class="page-title">IT Knowledge Base</h1>
+              <p class="page-subtitle">Self-service troubleshooting guides, security policies, and FAQs.</p>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="pill-group" id="kbCategoryPills"></div>
+            <div style="min-width: 260px; flex: 0 1 320px;">
+              <input id="kbSearchInput" type="search" class="form-control" placeholder="Search guides & FAQs..." oninput="renderKB()" aria-label="Search knowledge base" />
+            </div>
+          </div>
+
+          <div class="grid-3" id="kbArticlesGrid"></div>
+
+          <div class="card" style="margin-top: 24px;">
+            <div class="card-header"><h2 class="card-title">Frequently Asked Questions</h2></div>
+            <div class="card-body" id="kbFaqList"></div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SCREEN 07 — ADMIN DASHBOARD
+             ================================================================ -->
+        <section id="screen-admin" class="screen" aria-labelledby="adminHeading">
+          <div class="page-header">
+            <div>
+              <h1 id="adminHeading" class="page-title">Admin Control Center</h1>
+              <p class="page-subtitle">Manage users, ticket assignments, service catalog items, RBAC roles, and system settings.</p>
+            </div>
+            <button class="btn btn-secondary" onclick="resetDemoData()">Reset Demo Data</button>
+          </div>
+
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn active" data-admintab="analytics" onclick="switchAdminTab('analytics')">Performance & Assignment</button>
+            <button class="tab-btn" data-admintab="users" onclick="switchAdminTab('users')">User Management</button>
+            <button class="tab-btn" data-admintab="services" onclick="switchAdminTab('services')">Service Management</button>
+            <button class="tab-btn" data-admintab="roles" onclick="switchAdminTab('roles')">Roles & Permissions</button>
+            <button class="tab-btn" data-admintab="settings" onclick="switchAdminTab('settings')">System Settings</button>
+          </div>
+
+          <div id="adminTabContent"></div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- SHARED MODAL -->
+  <div id="appModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modalTitle" class="card-title" style="font-size: 17px;"></h2>
+        <button class="icon-btn" style="width: 32px; height: 32px;" onclick="closeModal()" aria-label="Close modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalFooter" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       DEMO DATA & PERSISTENCE LAYER (LOCALSTORAGE)
+       ========================================================================== */
+    const STORAGE_KEY = 'nexus_it_portal_v1';
+
+    const DEFAULT_DATA = {
+      theme: 'light',
+      settings: {
+        portalName: 'NexusIT Enterprise Portal',
+        defaultSlaHours: 24,
+        autoAssign: true,
+        emailNotifications: true,
+        maintenanceMode: false
+      },
+      services: [
+        { id: 'SRV-01', name: 'MacBook Pro Workstation', category: 'Hardware', sla: '2 Business Days', approval: 'Manager Approval', active: true, desc: 'Standard M3 Pro 14-inch developer laptop with pre-installed MDM and endpoint security.' },
+        { id: 'SRV-02', name: 'Corporate VPN Access', category: 'Networking', sla: '2 Hours', approval: 'Auto-Approved', active: true, desc: 'Zero-trust WireGuard & Cisco AnyConnect remote access profile with hardware MFA.' },
+        { id: 'SRV-03', name: 'Enterprise SaaS License', category: 'Software', sla: '4 Hours', approval: 'Cost Center Owner', active: true, desc: 'Provisioning for Figma Organization, JetBrains All Products, or Adobe Creative Cloud.' },
+        { id: 'SRV-04', name: 'Production AWS IAM Role', category: 'Access', sla: '8 Hours', approval: 'Security Lead', active: true, desc: 'Scoped read-only or deployment IAM role with temporary STS session credentials.' },
+        { id: 'SRV-05', name: 'Password & MFA Reset', category: 'Technical Support', sla: '1 Hour', approval: 'Identity Verification', active: true, desc: 'Emergency Okta SSO password reset or FIDO2 hardware key re-enrollment.' },
+        { id: 'SRV-06', name: '4K Dual-Monitor Dock Kit', category: 'Hardware', sla: '3 Business Days', approval: 'Auto-Approved', active: true, desc: 'Two 27-inch 4K USB-C displays with Thunderbolt 4 docking station for home or office.' },
+        { id: 'SRV-07', name: 'Guest Wi-Fi & Conference AV', category: 'Networking', sla: '4 Hours', approval: 'Auto-Approved', active: true, desc: 'Dedicated VLAN credentials for external guests and executive boardroom AV support.' },
+        { id: 'SRV-08', name: 'Microsoft 365 Copilot Seat', category: 'Software', sla: '24 Hours', approval: 'Manager Approval', active: true, desc: 'Enterprise AI productivity add-on enabled across Teams, Outlook, Word, and Excel.' },
+        { id: 'SRV-09', name: 'Database Read-Replica Access', category: 'Access', sla: '12 Hours', approval: 'Data Governance', active: true, desc: 'Time-bound analytical access to anonymized PostgreSQL reporting replicas.' }
+      ],
+      tickets: [
+        {
+          id: 'INC-2041', subject: 'Corporate VPN drops every 15 minutes on macOS 15', category: 'Networking', priority: 'High', status: 'In Progress',
+          assignee: 'Priya Nair', requester: 'Alex Morgan', updated: '2026-12-16 11:20',
+          description: 'Since updating to macOS 15.2, the Cisco AnyConnect client disconnects during video calls and requires full MFA re-authentication.',
+          attachments: [{ name: 'vpn-diag-logs.txt', size: '142 KB' }],
+          comments: [
+            { author: 'Alex Morgan', role: 'Requester', time: '2026-12-16 09:45', text: 'Attached diagnostic bundle from AnyConnect.' },
+            { author: 'Priya Nair', role: 'Network Engineer', time: '2026-12-16 11:20', text: 'Reviewing MTU packet fragmentation logs; pushing updated profile v4.2 shortly.' }
+          ]
+        },
+        {
+          id: 'REQ-2040', subject: 'Figma Organization Editor Seat Request', category: 'Software', priority: 'Medium', status: 'Pending Approval',
+          assignee: 'David Chen', requester: 'Maya Lin', updated: '2026-12-16 10:05',
+          description: 'Requesting an upgrade from Viewer to Full Design Seat for Q1 enterprise portal redesign.',
+          attachments: [],
+          comments: [
+            { author: 'David Chen', role: 'IT Agent', time: '2026-12-16 10:05', text: 'Routed to Product Design cost center owner for license sign-off.' }
+          ]
+        },
+        {
+          id: 'INC-2039', subject: 'SSO MFA Hardware Token Lost During Travel', category: 'Technical Support', priority: 'Critical', status: 'Open',
+          assignee: 'Unassigned', requester: 'Marcus Vance', updated: '2026-12-16 08:30',
+          description: 'Primary YubiKey 5C NFC misplaced at airport security. Need temporary backup bypass code and replacement key shipped.',
+          attachments: [],
+          comments: []
+        },
+        {
+          id: 'REQ-2038', subject: 'MacBook Pro M3 Workstation Onboarding Kit', category: 'Hardware', priority: 'Medium', status: 'Resolved',
+          assignee: 'Elena Rostova', requester: 'Samir Patel', updated: '2026-12-15 16:40',
+          description: 'New Senior Backend Engineer starting Monday. Needs 14-inch MacBook Pro 36GB RAM + USB-C dock.',
+          attachments: [{ name: 'onboarding-checklist.pdf', size: '310 KB' }],
+          comments: [
+            { author: 'Elena Rostova', role: 'Hardware Ops', time: '2026-12-15 16:40', text: 'Device imaged, enrolled in Jamf MDM, and delivered to Desk 4B.' }
+          ]
+        },
+        {
+          id: 'REQ-2037', subject: 'AWS Staging Read-Only IAM Role', category: 'Access', priority: 'Low', status: 'Resolved',
+          assignee: 'Priya Nair', requester: 'Alex Morgan', updated: '2026-12-14 14:15',
+          description: 'Need read-only CloudWatch & S3 bucket audit access for staging environment.',
+          attachments: [],
+          comments: [
+            { author: 'Priya Nair', role: 'Cloud Ops', time: '2026-12-14 14:15', text: 'Role provisioned via Okta AWS SSO federation.' }
+          ]
+        },
+        {
+          id: 'INC-2036', subject: 'Conference Room B4 Audio Echo on Teams', category: 'Technical Support', priority: 'Medium', status: 'In Progress',
+          assignee: 'David Chen', requester: 'Claire Dubois', updated: '2026-12-14 11:00',
+          description: 'Ceiling microphone array in Boardroom B4 produces feedback when screen sharing.',
+          attachments: [],
+          comments: []
+        },
+        {
+          id: 'REQ-2035', subject: 'JetBrains All Products Pack Renewal', category: 'Software', priority: 'Low', status: 'Resolved',
+          assignee: 'Elena Rostova', requester: 'Liam OConnor', updated: '2026-12-13 17:10',
+          description: 'Annual seat renewal for IntelliJ IDEA Ultimate and DataGrip.',
+          attachments: [],
+          comments: []
+        }
+      ],
+      users: [
+        { id: 'USR-01', name: 'Alex Morgan', email: 'alex.morgan@nexusit.demo', role: 'Global Admin', dept: 'IT Operations', status: 'Active' },
+        { id: 'USR-02', name: 'Priya Nair', email: 'priya.nair@nexusit.demo', role: 'IT Agent', dept: 'Network & Cloud', status: 'Active' },
+        { id: 'USR-03', name: 'David Chen', email: 'david.chen@nexusit.demo', role: 'IT Agent', dept: 'Endpoint Support', status: 'Active' },
+        { id: 'USR-04', name: 'Elena Rostova', email: 'elena.rostova@nexusit.demo', role: 'IT Agent', dept: 'Hardware Ops', status: 'Active' },
+        { id: 'USR-05', name: 'Maya Lin', email: 'maya.lin@nexusit.demo', role: 'End User', dept: 'Product Design', status: 'Active' },
+        { id: 'USR-06', name: 'Marcus Vance', email: 'marcus.vance@nexusit.demo', role: 'Approver', dept: 'Engineering', status: 'Active' }
+      ],
+      kbArticles: [
+        {
+          id: 'KB-101', title: 'Configuring Corporate VPN & Split-Tunneling', category: 'Networking & VPN', readTime: '4 min read', views: 1240, helpful: 94,
+          summary: 'Step-by-step setup for Cisco AnyConnect and WireGuard profiles on macOS and Windows.',
+          content: [
+            '1. Open the Company Portal app and verify your device compliance status is green.',
+            '2. Launch Cisco AnyConnect and enter the gateway address: vpn-apac.nexusit.demo.',
+            '3. Authenticate with your corporate Okta SSO email and approve the FIDO2/Push prompt.',
+            '4. If disconnects occur on macOS 15+, run the MTU reset command below in Terminal:'
+          ],
+          code: 'sudo networksetup -setMTU en0 1380'
+        },
+        {
+          id: 'KB-102', title: 'Enrolling a Replacement YubiKey for Okta MFA', category: 'Security & Access', readTime: '3 min read', views: 980, helpful: 91,
+          summary: 'How to register a backup FIDO2 security key and revoke lost hardware tokens.',
+          content: [
+            '1. Navigate to Okta End-User Dashboard > Settings > Security Methods.',
+            '2. Select Security Key or Biometric Authenticator and click Set Up.',
+            '3. Insert your new YubiKey 5C and touch the gold contact when prompted.',
+            '4. Immediately remove any lost or stolen hardware keys from your active list.'
+          ],
+          code: ''
+        },
+        {
+          id: 'KB-103', title: 'macOS & Windows Laptop Encryption Verification', category: 'Hardware', readTime: '3 min read', views: 745, helpful: 89,
+          summary: 'Verify FileVault or BitLocker compliance to maintain uninterrupted access to corporate apps.',
+          content: [
+            'All enterprise endpoints must maintain full-disk encryption escrowed in Jamf or Intune.',
+            'On macOS, open System Settings > Privacy & Security > FileVault and confirm status is On.',
+            'On Windows 11, search Manage BitLocker and verify Drive C: shows BitLocker on.'
+          ],
+          code: 'fdesetup status'
+        },
+        {
+          id: 'KB-104', title: 'Requesting Elevated AWS IAM & Database Roles', category: 'Security & Access', readTime: '5 min read', views: 612, helpful: 96,
+          summary: 'Understand least-privilege approval workflows and temporary STS session limits.',
+          content: [
+            'Production IAM roles require Security Lead sign-off and automatically expire after 8 hours.',
+            'Use the Service Catalog > Production AWS IAM Role form to specify your target account ID and justification.'
+          ],
+          code: 'aws sts get-caller-identity'
+        },
+        {
+          id: 'KB-105', title: 'Software License Reclamation & Self-Service', category: 'Software & Apps', readTime: '2 min read', views: 530, helpful: 87,
+          summary: 'How unused SaaS seats are reclaimed after 45 days of inactivity and how to re-provision.',
+          content: [
+            'To optimize enterprise licensing, inactive seats for Figma, Adobe CC, and JetBrains are reclaimed after 45 days.',
+            'You can re-activate any pre-approved license within 4 hours from the Service Catalog.'
+          ],
+          code: ''
+        }
+      ],
+      faqs: [
+        { q: 'How fast are Critical vs. Medium priority tickets handled?', a: 'Critical system outages carry a 2-hour response and resolution target with 24/7 on-call escalation. Medium requests follow a 48-hour business SLA.' },
+        { q: 'Can I request software licenses for contractors or vendors?', a: 'Yes. Select "Access & Identity" or "Software" in New Service Request and include the sponsor manager email and contract end date.' },
+        { q: 'Where is my demo data stored in this prototype?', a: 'All tickets, comments, services, and theme preferences are saved locally in your browser via localStorage. You can reset to defaults anytime in Admin Dashboard.' }
+      ],
+      notifications: [
+        { id: 'N-1', text: 'Priya Nair commented on INC-2041 (VPN disconnects)', time: '14m ago', unread: true, ticketId: 'INC-2041' },
+        { id: 'N-2', text: 'INC-2039 (Lost MFA Token) is unassigned & Critical', time: '1h ago', unread: true, ticketId: 'INC-2039' },
+        { id: 'N-3', text: 'REQ-2040 awaiting Cost Center approval', time: '3h ago', unread: true, ticketId: 'REQ-2040' }
+      ]
+    };
+
+    let state = loadState();
+    let currentScreen = 'dashboard';
+    let selectedTicketId = state.tickets[0]?.id || 'INC-2041';
+    let catalogCategory = 'All';
+    let kbCategory = 'All';
+    let adminTab = 'analytics';
+    let ticketPage = 1;
+    const TICKETS_PER_PAGE = 5;
+    let ticketSort = { key: 'updated', dir: 'desc' };
+    let reqAttachments = [];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.tickets) && Array.isArray(parsed.services)) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function resetDemoData() {
+      state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      saveState();
+      applyTheme(state.theme);
+      selectedTicketId = state.tickets[0].id;
+      renderAll();
+      showToast('Demo data restored to initial enterprise state', 'success');
+    }
+
+    /* ==========================================================================
+       THEME, NAVIGATION & POPOVERS
+       ========================================================================== */
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      state.theme = theme;
+      saveState();
+      const icon = document.getElementById('themeIcon');
+      if (icon) {
+        icon.innerHTML = theme === 'dark'
+          ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+          : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      }
+    }
+
+    function toggleTheme() {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+    }
+
+    function toggleMobileSidebar(open) {
+      document.getElementById('sidebar').classList.toggle('open', open);
+      document.getElementById('sidebarBackdrop').classList.toggle('open', open);
+    }
+
+    function navigateTo(screenId) {
+      currentScreen = screenId;
+      document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById('screen-' + screenId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.sidebar-nav .nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.screen === screenId);
+      });
+      toggleMobileSidebar(false);
+      closeAllPopovers();
+      renderCurrentScreen();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function togglePopover(id) {
+      const panel = document.getElementById(id);
+      const isOpen = panel.classList.contains('open');
+      closeAllPopovers();
+      if (!isOpen) panel.classList.add('open');
+    }
+
+    function closeAllPopovers() {
+      document.querySelectorAll('.popover-panel, .global-search-results').forEach(el => el.classList.remove('open'));
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.popover-anchor') && !e.target.closest('.global-search-wrap')) {
+        closeAllPopovers();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeAllPopovers();
+        toggleMobileSidebar(false);
+      }
+    });
+
+    /* ==========================================================================
+       UTILITY HELPERS (BADGES, TOASTS, MODALS, GLOBAL SEARCH)
+       ========================================================================== */
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function statusBadge(status) {
+      const map = {
+        'Open': 'badge-red',
+        'In Progress': 'badge-blue',
+        'Pending Approval': 'badge-amber',
+        'Resolved': 'badge-green'
+      };
+      return `<span class="badge ${map[status] || 'badge-gray'}"><span class="badge-dot"></span>${escapeHtml(status)}</span>`;
+    }
+
+    function priorityBadge(priority) {
+      const map = {
+        'Critical': 'badge-red',
+        'High': 'badge-amber',
+        'Medium': 'badge-info',
+        'Low': 'badge-gray'
+      };
+      return `<span class="badge ${map[priority] || 'badge-gray'}">${escapeHtml(priority)}</span>`;
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => { toast.remove(); }, 3400);
+    }
+
+    function openModal(title, bodyHtml, footerHtml = '') {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = bodyHtml;
+      document.getElementById('modalFooter').innerHTML = footerHtml || `<button class="btn btn-secondary" onclick="closeModal()">Close</button>`;
+      document.getElementById('appModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('appModal').classList.remove('open');
+    }
+
+    function handleGlobalSearch(q) {
+      const box = document.getElementById('globalSearchResults');
+      const query = q.trim().toLowerCase();
+      if (!query) { box.classList.remove('open'); return; }
+
+      const matches = [];
+      state.tickets.filter(t => t.id.toLowerCase().includes(query) || t.subject.toLowerCase().includes(query)).slice(0, 3)
+        .forEach(t => matches.push({ type: 'Ticket', title: `${t.id} — ${t.subject}`, action: `openTicketDetail('${t.id}')` }));
+      state.services.filter(s => s.active && (s.name.toLowerCase().includes(query) || s.category.toLowerCase().includes(query))).slice(0, 3)
+        .forEach(s => matches.push({ type: 'Service', title: s.name, action: `startQuickRequest('${escapeHtml(s.category)}', '${escapeHtml(s.name)}')` }));
+      state.kbArticles.filter(a => a.title.toLowerCase().includes(query)).slice(0, 2)
+        .forEach(a => matches.push({ type: 'KB Guide', title: a.title, action: `openKBArticle('${a.id}')` }));
+
+      box.innerHTML = matches.length
+        ? matches.map(m => `<button class="search-result-item" onclick="${m.action}; closeAllPopovers();"><span>${escapeHtml(m.title)}</span><span class="badge badge-gray">${m.type}</span></button>`).join('')
+        : `<div style="padding: 14px; text-align: center; color: var(--text-muted);">No matching tickets, services, or articles.</div>`;
+      box.classList.add('open');
+    }
+
+    /* ==========================================================================
+       NOTIFICATIONS
+       ========================================================================== */
+    function renderNotifications() {
+      const unreadCount = state.notifications.filter(n => n.unread).length;
+      const badge = document.getElementById('notifBadge');
+      badge.textContent = unreadCount;
+      badge.style.display = unreadCount > 0 ? 'flex' : 'none';
+
+      const openCount = state.tickets.filter(t => t.status !== 'Resolved').length;
+      document.getElementById('navOpenBadge').textContent = openCount;
+
+      document.getElementById('notifList').innerHTML = state.notifications.map(n => `
+        <button class="notif-item ${n.unread ? 'unread' : ''}" onclick="clickNotification('${n.id}')">
+          <span class="notif-indicator"></span>
+          <div>
+            <div style="font-size: 13px; font-weight: 500; color: var(--text-primary);">${escapeHtml(n.text)}</div>
+            <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">${escapeHtml(n.time)}</div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function clickNotification(id) {
+      const n = state.notifications.find(x => x.id === id);
+      if (n) {
+        n.unread = false;
+        saveState();
+        renderNotifications();
+        if (n.ticketId) openTicketDetail(n.ticketId);
+      }
+      closeAllPopovers();
+    }
+
+    function markAllNotificationsRead() {
+      state.notifications.forEach(n => n.unread = false);
+      saveState();
+      renderNotifications();
+      showToast('All notifications marked as read');
+    }
+
+    /* ==========================================================================
+       SCREEN 01 — DASHBOARD
+       ========================================================================== */
+    function renderDashboard() {
+      const total = state.tickets.length;
+      const open = state.tickets.filter(t => t.status === 'Open' || t.status === 'In Progress').length;
+      const resolved = state.tickets.filter(t => t.status === 'Resolved').length;
+      const pending = state.tickets.filter(t => t.status === 'Pending Approval').length;
+
+      document.getElementById('dashboardKpis').innerHTML = [
+        { label: 'Total Requests', val: total, trend: '+12% vs last week', color: 'var(--royal-600)', bg: 'var(--royal-50)', icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>' },
+        { label: 'Open & In Progress', val: open, trend: 'Avg response 1.8h', color: 'var(--danger-600)', bg: 'var(--danger-100)', icon: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>' },
+        { label: 'Resolved Tickets', val: resolved, trend: '96.4% SLA compliance', color: 'var(--success-600)', bg: 'var(--success-100)', icon: '<polyline points="20 6 9 17 4 12"/>' },
+        { label: 'Pending Approvals', val: pending, trend: 'Awaiting manager sign-off', color: 'var(--warning-600)', bg: 'var(--warning-100)', icon: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>' }
+      ].map(k => `
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">${k.label}</span>
+            <div class="kpi-icon" style="background: ${k.bg}; color: ${k.color};">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${k.icon}</svg>
+            </div>
+          </div>
+          <div class="kpi-value">${k.val}</div>
+          <div class="kpi-trend">${k.trend}</div>
+        </div>
+      `).join('');
+
+      // Inline SVG Weekly Bar Chart
+      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      const created = [14, 19, 16, 22, 18, 7, total];
+      const closed = [11, 17, 15, 20, 16, 6, resolved];
+      const maxV = Math.max(...created, 24);
+
+      const bars = days.map((d, i) => {
+        const x = 36 + i * 74;
+        const h1 = Math.round((created[i] / maxV) * 130);
+        const h2 = Math.round((closed[i] / maxV) * 130);
+        return `
+          <g>
+            <rect x="${x}" y="${155 - h1}" width="20" height="${h1}" rx="4" fill="#2563EB"><title>${d}: ${created[i]} Created</title></rect>
+            <rect x="${x + 24}" y="${155 - h2}" width="20" height="${h2}" rx="4" fill="#10B981"><title>${d}: ${closed[i]} Resolved</title></rect>
+            <text x="${x + 22}" y="175" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.65">${d}</text>
+          </g>
+        `;
+      }).join('');
+
+      document.getElementById('weeklyVolumeChart').innerHTML = `
+        <svg viewBox="0 0 560 190" style="width: 100%; height: auto; display: block; color: var(--text-secondary);">
+          <line x1="28" y1="155" x2="545" y2="155" stroke="currentColor" stroke-opacity="0.15" />
+          <line x1="28" y1="90" x2="545" y2="90" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="4 4" />
+          <line x1="28" y1="25" x2="545" y2="25" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="4 4" />
+          ${bars}
+        </svg>
+        <div style="display: flex; gap: 16px; justify-content: flex-end; font-size: 12px; color: var(--text-muted); margin-top: 6px;">
+          <span><span style="display:inline-block;width:10px;height:10px;background:#2563EB;border-radius:2px;margin-right:6px;"></span>New Tickets</span>
+          <span><span style="display:inline-block;width:10px;height:10px;background:#10B981;border-radius:2px;margin-right:6px;"></span>Resolved</span>
+        </div>
+      `;
+
+      // Inline SVG Donut Chart
+      const counts = [
+        { label: 'Open', val: state.tickets.filter(t => t.status === 'Open').length, color: '#DC2626' },
+        { label: 'In Progress', val: state.tickets.filter(t => t.status === 'In Progress').length, color: '#2563EB' },
+        { label: 'Pending', val: pending, color: '#D97706' },
+        { label: 'Resolved', val: resolved, color: '#059669' }
+      ];
+      const circ = 2 * Math.PI * 46;
+      let offset = 0;
+      const segs = counts.map(c => {
+        const len = total ? (c.val / total) * circ : 0;
+        const el = `<circle cx="64" cy="64" r="46" fill="none" stroke="${c.color}" stroke-width="16" stroke-dasharray="${len} ${circ - len}" stroke-dashoffset="${-offset}" />`;
+        offset += len;
+        return el;
+      }).join('');
+
+      document.getElementById('statusDonutChart').innerHTML = `
+        <svg width="128" height="128" viewBox="0 0 128 128">
+          <g transform="rotate(-90 64 64)">${segs}</g>
+          <text x="64" y="61" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">${total}</text>
+          <text x="64" y="77" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.65">Tickets</text>
+        </svg>
+      `;
+      document.getElementById('statusLegend').innerHTML = counts.map(c => `
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 8px;background:var(--bg-surface-subtle);border-radius:6px;">
+          <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${c.color};margin-right:6px;"></span>${c.label}</span>
+          <strong>${c.val}</strong>
+        </div>
+      `).join('');
+
+      document.getElementById('dashboardRecentTickets').innerHTML = state.tickets.slice(0, 5).map(t => `
+        <tr class="clickable-row" onclick="openTicketDetail('${t.id}')">
+          <td><strong>${escapeHtml(t.id)}</strong></td>
+          <td>${escapeHtml(t.subject)}</td>
+          <td>${priorityBadge(t.priority)}</td>
+          <td>${statusBadge(t.status)}</td>
+          <td style="color: var(--text-muted); white-space: nowrap;">${escapeHtml(t.updated)}</td>
+        </tr>
+      `).join('');
+    }
+
+    /* ==========================================================================
+       SCREEN 02 — SERVICE CATALOG
+       ========================================================================== */
+    function renderCatalog() {
+      const cats = ['All', 'Hardware', 'Software', 'Networking', 'Access', 'Technical Support'];
+      document.getElementById('catalogCategoryPills').innerHTML = cats.map(c => `
+        <button class="pill-btn ${catalogCategory === c ? 'active' : ''}" onclick="catalogCategory='${c}'; renderCatalog();">${c}</button>
+      `).join('');
+
+      const q = (document.getElementById('catalogSearchInput')?.value || '').trim().toLowerCase();
+      const filtered = state.services.filter(s => s.active && (catalogCategory === 'All' || s.category === catalogCategory) && (!q || s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q)));
+
+      document.getElementById('catalogGrid').innerHTML = filtered.length ? filtered.map(s => `
+        <article class="service-card">
+          <div class="service-card-top">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            </div>
+            <span class="badge badge-blue">${escapeHtml(s.category)}</span>
+          </div>
+          <div>
+            <h3 style="margin: 0 0 6px; font-size: 16px;">${escapeHtml(s.name)}</h3>
+            <p style="margin: 0; font-size: 13px; color: var(--text-secondary);">${escapeHtml(s.desc)}</p>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <span class="badge badge-gray">SLA: ${escapeHtml(s.sla)}</span>
+            <span class="badge badge-gray">${escapeHtml(s.approval)}</span>
+          </div>
+          <div class="service-card-footer">
+            <button class="btn btn-ghost btn-sm" onclick="openServiceModal('${s.id}')">Details</button>
+            <button class="btn btn-primary btn-sm" onclick="startQuickRequest('${escapeHtml(s.category)}', '${escapeHtml(s.name)}')">Request Service</button>
+          </div>
+        </article>
+      `).join('') : `<div class="card" style="grid-column: 1 / -1; padding: 32px; text-align: center; color: var(--text-muted);">No services match your current filter.</div>`;
+    }
+
+    function openServiceModal(id) {
+      const s = state.services.find(x => x.id === id);
+      if (!s) return;
+      openModal(s.name, `
+        <div style="display:flex;gap:8px;margin-bottom:14px;">
+          <span class="badge badge-blue">${escapeHtml(s.category)}</span>
+          <span class="badge badge-green">SLA: ${escapeHtml(s.sla)}</span>
+        </div>
+        <p style="color:var(--text-secondary);margin-top:0;">${escapeHtml(s.desc)}</p>
+        <div style="background:var(--bg-surface-subtle);border:1px solid var(--border-color);border-radius:8px;padding:12px;font-size:13px;">
+          <div><strong>Approval Workflow:</strong> ${escapeHtml(s.approval)}</div>
+          <div style="margin-top:6px;"><strong>Fulfillment Team:</strong> Enterprise IT Operations</div>
+        </div>
+      `, `
+        <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+        <button class="btn btn-primary" onclick="closeModal(); startQuickRequest('${escapeHtml(s.category)}', '${escapeHtml(s.name)}')">Start Request</button>
+      `);
+    }
+
+    /* ==========================================================================
+       SCREEN 03 — NEW SERVICE REQUEST (MULTI-STEP WIZARD)
+       ========================================================================== */
+    function startQuickRequest(category, serviceName) {
+      resetNewRequestForm();
+      document.getElementById('reqCategory').value = category;
+      document.getElementById('reqServiceName').value = serviceName;
+      document.getElementById('reqSubject').value = `Request: ${serviceName}`;
+      navigateTo('new-request');
+    }
+
+    function onReqCategoryChange() {
+      document.getElementById('errCategory').classList.remove('visible');
+      document.getElementById('reqCategory').classList.remove('is-invalid');
+    }
+
+    function goReqStep(step) {
+      if (step === 2) {
+        const cat = document.getElementById('reqCategory').value;
+        const srv = document.getElementById('reqServiceName').value.trim();
+        let valid = true;
+        if (!cat) {
+          document.getElementById('errCategory').classList.add('visible');
+          document.getElementById('reqCategory').classList.add('is-invalid');
+          valid = false;
+        }
+        if (srv.length < 3) {
+          document.getElementById('errServiceName').classList.add('visible');
+          document.getElementById('reqServiceName').classList.add('is-invalid');
+          valid = false;
+        } else {
+          document.getElementById('errServiceName').classList.remove('visible');
+          document.getElementById('reqServiceName').classList.remove('is-invalid');
+        }
+        if (!valid) return;
+      }
+
+      if (step === 3) {
+        const subj = document.getElementById('reqSubject').value.trim();
+        const desc = document.getElementById('reqDescription').value.trim();
+        let valid = true;
+        if (subj.length < 5) {
+          document.getElementById('errSubject').classList.add('visible');
+          document.getElementById('reqSubject').classList.add('is-invalid');
+          valid = false;
+        } else {
+          document.getElementById('errSubject').classList.remove('visible');
+          document.getElementById('reqSubject').classList.remove('is-invalid');
+        }
+        if (desc.length < 15) {
+          document.getElementById('errDescription').classList.add('visible');
+          document.getElementById('reqDescription').classList.add('is-invalid');
+          valid = false;
+        } else {
+          document.getElementById('errDescription').classList.remove('visible');
+          document.getElementById('reqDescription').classList.remove('is-invalid');
+        }
+        if (!valid) return;
+
+        document.getElementById('reqReviewSummary').innerHTML = `
+          <div><strong>Category:</strong> ${escapeHtml(document.getElementById('reqCategory').value)}</div>
+          <div><strong>Service / Item:</strong> ${escapeHtml(document.getElementById('reqServiceName').value)}</div>
+          <div><strong>Department:</strong> ${escapeHtml(document.getElementById('reqDepartment').value)}</div>
+          <div><strong>Priority:</strong> ${priorityBadge(document.getElementById('reqPriority').value)}</div>
+          <div><strong>Subject:</strong> ${escapeHtml(subj)}</div>
+          <div><strong>Description:</strong> <div style="color:var(--text-secondary);margin-top:4px;">${escapeHtml(desc)}</div></div>
+          <div><strong>Attachments:</strong> ${reqAttachments.length ? reqAttachments.map(a => escapeHtml(a.name)).join(', ') : 'None'}</div>
+        `;
+      }
+
+      ['reqStep1', 'reqStep2', 'reqStep3', 'reqConfirmation'].forEach((id, idx) => {
+        document.getElementById(id).style.display = (idx + 1 === step) ? 'block' : 'none';
+      });
+      [1, 2, 3].forEach(n => {
+        const el = document.getElementById('stepInd' + n);
+        el.classList.remove('active', 'done');
+        if (n < step) el.classList.add('done');
+        else if (n === step) el.classList.add('active');
+      });
+    }
+
+    function handleReqFiles(files) {
+      Array.from(files).forEach(f => {
+        reqAttachments.push({ name: f.name, size: Math.max(1, Math.round(f.size / 1024)) + ' KB' });
+      });
+      renderReqAttachments();
+    }
+
+    function renderReqAttachments() {
+      document.getElementById('reqAttachmentList').innerHTML = reqAttachments.map((a, i) => `
+        <div class="attachment-chip">
+          <span>${escapeHtml(a.name)} <span style="color:var(--text-muted);">(${escapeHtml(a.size)})</span></span>
+          <button class="btn btn-ghost btn-sm" onclick="reqAttachments.splice(${i},1); renderReqAttachments();">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    function submitNewRequest() {
+      const nextNum = 2042 + state.tickets.length;
+      const newId = 'REQ-' + nextNum;
+      const now = new Date().toISOString().slice(0, 16).replace('T', ' ');
+      const newTicket = {
+        id: newId,
+        subject: document.getElementById('reqSubject').value.trim(),
+        category: document.getElementById('reqCategory').value,
+        priority: document.getElementById('reqPriority').value,
+        status: 'Open',
+        assignee: state.settings.autoAssign ? 'Priya Nair' : 'Unassigned',
+        requester: 'Alex Morgan',
+        updated: now,
+        description: document.getElementById('reqDescription').value.trim(),
+        attachments: [...reqAttachments],
+        comments: []
+      };
+      state.tickets.unshift(newTicket);
+      state.notifications.unshift({
+        id: 'N-' + Date.now(),
+        text: `New ticket ${newId} created (${newTicket.priority})`,
+        time: 'Just now',
+        unread: true,
+        ticketId: newId
+      });
+      saveState();
+      renderNotifications();
+
+      ['reqStep1', 'reqStep2', 'reqStep3'].forEach(id => document.getElementById(id).style.display = 'none');
+      document.getElementById('reqConfirmation').style.display = 'block';
+      document.getElementById('reqConfirmText').textContent = `Ticket ${newId} has been logged and routed to ${newTicket.assignee}.`;
+      document.getElementById('viewCreatedTicketBtn').onclick = () => openTicketDetail(newId);
+      showToast(`Ticket ${newId} submitted`, 'success');
+    }
+
+    function resetNewRequestForm() {
+      document.getElementById('reqCategory').value = '';
+      document.getElementById('reqServiceName').value = '';
+      document.getElementById('reqSubject').value = '';
+      document.getElementById('reqDescription').value = '';
+      document.getElementById('reqPriority').value = 'Medium';
+      reqAttachments = [];
+      renderReqAttachments();
+      goReqStep(1);
+    }
+
+    /* ==========================================================================
+       SCREEN 04 — SUPPORT TICKETS
+       ========================================================================== */
+    function sortTickets(key) {
+      if (ticketSort.key === key) ticketSort.dir = ticketSort.dir === 'asc' ? 'desc' : 'asc';
+      else { ticketSort.key = key; ticketSort.dir = 'asc'; }
+      renderTicketsTable();
+    }
+
+    function changeTicketPage(delta) {
+      ticketPage += delta;
+      renderTicketsTable();
+    }
+
+    function renderTicketsTable() {
+      const q = (document.getElementById('ticketSearchInput')?.value || '').trim().toLowerCase();
+      const st = document.getElementById('ticketStatusFilter')?.value || 'All';
+      const pr = document.getElementById('ticketPriorityFilter')?.value || 'All';
+
+      let rows = state.tickets.filter(t => {
+        const matchQ = !q || t.id.toLowerCase().includes(q) || t.subject.toLowerCase().includes(q) || t.assignee.toLowerCase().includes(q);
+        const matchSt = st === 'All' || t.status === st;
+        const matchPr = pr === 'All' || t.priority === pr;
+        return matchQ && matchSt && matchPr;
+      });
+
+      rows.sort((a, b) => {
+        const av = String(a[ticketSort.key] || '');
+        const bv = String(b[ticketSort.key] || '');
+        return ticketSort.dir === 'asc' ? av.localeCompare(bv) : bv.localeCompare(av);
+      });
+
+      const totalPages = Math.max(1, Math.ceil(rows.length / TICKETS_PER_PAGE));
+      if (ticketPage > totalPages) ticketPage = totalPages;
+      if (ticketPage < 1) ticketPage = 1;
+      const start = (ticketPage - 1) * TICKETS_PER_PAGE;
+      const pageRows = rows.slice(start, start + TICKETS_PER_PAGE);
+
+      document.getElementById('ticketCountLabel').textContent = `${rows.length} matching tickets`;
+      document.getElementById('paginationInfo').textContent = `Page ${ticketPage} of ${totalPages}`;
+      document.getElementById('prevPageBtn').disabled = ticketPage <= 1;
+      document.getElementById('nextPageBtn').disabled = ticketPage >= totalPages;
+
+      document.getElementById('ticketsTableBody').innerHTML = pageRows.length ? pageRows.map(t => `
+        <tr class="clickable-row" onclick="openTicketDetail('${t.id}')">
+          <td><strong>${escapeHtml(t.id)}</strong></td>
+          <td>${escapeHtml(t.subject)}</td>
+          <td><span class="badge badge-gray">${escapeHtml(t.category)}</span></td>
+          <td>${priorityBadge(t.priority)}</td>
+          <td>${statusBadge(t.status)}</td>
+          <td>${escapeHtml(t.assignee)}</td>
+          <td style="color: var(--text-muted); white-space: nowrap;">${escapeHtml(t.updated)}</td>
+        </tr>
+      `).join('') : `<tr><td colspan="7" style="text-align: center; padding: 32px; color: var(--text-muted);">No tickets match the selected filters.</td></tr>`;
+    }
+
+    /* ==========================================================================
+       SCREEN 05 — TICKET DETAILS
+       ========================================================================== */
+    function openTicketDetail(id) {
+      selectedTicketId = id;
+      navigateTo('ticket-detail');
+    }
+
+    function renderTicketDetail() {
+      const t = state.tickets.find(x => x.id === selectedTicketId) || state.tickets[0];
+      if (!t) return;
+      selectedTicketId = t.id;
+
+      document.getElementById('detailIdBadge').textContent = t.id;
+      document.getElementById('detailSubject').textContent = t.subject;
+      document.getElementById('detailStatusBadge').innerHTML = statusBadge(t.status);
+      document.getElementById('detailDescription').textContent = t.description;
+      document.getElementById('detailCategory').textContent = t.category;
+      document.getElementById('detailRequester').textContent = t.requester;
+      document.getElementById('detailUpdated').textContent = t.updated;
+
+      document.getElementById('detailStatusSelect').value = t.status;
+      document.getElementById('detailPrioritySelect').value = t.priority;
+
+      const agents = ['Unassigned', ...state.users.filter(u => u.role === 'IT Agent' || u.role === 'Global Admin').map(u => u.name)];
+      const sel = document.getElementById('detailAssigneeSelect');
+      sel.innerHTML = agents.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
+      sel.value = t.assignee;
+
+      // Timeline
+      const stages = ['Open', 'In Progress', 'Pending Approval', 'Resolved'];
+      const curIdx = stages.indexOf(t.status);
+      document.getElementById('detailTimeline').innerHTML = stages.map((st, idx) => {
+        const cls = idx < curIdx || t.status === 'Resolved' ? 'completed' : (idx === curIdx ? 'current' : '');
+        return `
+          <div class="timeline-step ${cls}">
+            <div class="timeline-dot">${idx < curIdx || t.status === 'Resolved' ? '✓' : idx + 1}</div>
+            <div style="font-size: 12px; font-weight: 600;">${st}</div>
+          </div>
+        `;
+      }).join('');
+
+      // Comments
+      document.getElementById('detailComments').innerHTML = t.comments.length ? t.comments.map(c => `
+        <div class="comment-item">
+          <div class="avatar">${escapeHtml(c.author.split(' ').map(w => w[0]).join('').slice(0, 2))}</div>
+          <div class="comment-bubble">
+            <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;">
+              <strong>${escapeHtml(c.author)} <span class="badge badge-gray" style="margin-left:4px;">${escapeHtml(c.role)}</span></strong>
+              <span style="font-size:11px;color:var(--text-muted);">${escapeHtml(c.time)}</span>
+            </div>
+            <div style="font-size:13px;color:var(--text-secondary);">${escapeHtml(c.text)}</div>
+          </div>
+        </div>
+      `).join('') : `<div style="color:var(--text-muted);font-size:13px;">No comments yet. Post an update below.</div>`;
+
+      // Attachments
+      document.getElementById('detailAttachments').innerHTML = t.attachments.length ? t.attachments.map(a => `
+        <div class="attachment-chip">
+          <span>${escapeHtml(a.name)}</span>
+          <span style="color:var(--text-muted);font-size:12px;">${escapeHtml(a.size)}</span>
+        </div>
+      `).join('') : `<div style="color:var(--text-muted);font-size:13px;">No files attached.</div>`;
+    }
+
+    function updateSelectedTicketField(field, value) {
+      const t = state.tickets.find(x => x.id === selectedTicketId);
+      if (!t) return;
+      t[field] = value;
+      t.updated = new Date().toISOString().slice(0, 16).replace('T', ' ');
+      saveState();
+      renderNotifications();
+      renderTicketDetail();
+      showToast(`${t.id} ${field} updated to ${value}`, 'success');
+    }
+
+    function quickResolveSelectedTicket() {
+      updateSelectedTicketField('status', 'Resolved');
+    }
+
+    function postTicketComment() {
+      const input = document.getElementById('newCommentInput');
+      const text = input.value.trim();
+      if (!text) return;
+      const t = state.tickets.find(x => x.id === selectedTicketId);
+      if (!t) return;
+      const now = new Date().toISOString().slice(0, 16).replace('T', ' ');
+      t.comments.push({ author: 'Alex Morgan', role: 'IT Operations', time: now, text });
+      t.updated = now;
+      input.value = '';
+      saveState();
+      renderTicketDetail();
+      showToast('Reply added to ' + t.id, 'success');
+    }
+
+    /* ==========================================================================
+       SCREEN 06 — KNOWLEDGE BASE
+       ========================================================================== */
+    function renderKB() {
+      const cats = ['All', 'Networking & VPN', 'Security & Access', 'Hardware', 'Software & Apps'];
+      document.getElementById('kbCategoryPills').innerHTML = cats.map(c => `
+        <button class="pill-btn ${kbCategory === c ? 'active' : ''}" onclick="kbCategory='${c}'; renderKB();">${c}</button>
+      `).join('');
+
+      const q = (document.getElementById('kbSearchInput')?.value || '').trim().toLowerCase();
+      const articles = state.kbArticles.filter(a => (kbCategory === 'All' || a.category === kbCategory) && (!q || a.title.toLowerCase().includes(q) || a.summary.toLowerCase().includes(q)));
+
+      document.getElementById('kbArticlesGrid').innerHTML = articles.map(a => `
+        <article class="service-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="badge badge-blue">${escapeHtml(a.category)}</span>
+            <span style="font-size:12px;color:var(--text-muted);">${escapeHtml(a.readTime)}</span>
+          </div>
+          <h3 style="margin:0;font-size:16px;">${escapeHtml(a.title)}</h3>
+          <p style="margin:0;font-size:13px;color:var(--text-secondary);">${escapeHtml(a.summary)}</p>
+          <div class="service-card-footer">
+            <span style="font-size:12px;color:var(--text-muted);">${a.views} views • ${a.helpful}% helpful</span>
+            <button class="btn btn-primary btn-sm" onclick="openKBArticle('${a.id}')">Read Guide</button>
+          </div>
+        </article>
+      `).join('');
+
+      document.getElementById('kbFaqList').innerHTML = state.faqs.map((f, i) => `
+        <div class="faq-item" id="faq-${i}">
+          <button class="faq-trigger" onclick="document.getElementById('faq-${i}').classList.toggle('open')">
+            <span>${escapeHtml(f.q)}</span>
+            <span>+</span>
+          </button>
+          <div class="faq-body">${escapeHtml(f.a)}</div>
+        </div>
+      `).join('');
+    }
+
+    function openKBArticle(id) {
+      const a = state.kbArticles.find(x => x.id === id);
+      if (!a) return;
+      navigateTo('kb');
+      openModal(a.title, `
+        <div style="display:flex;gap:8px;margin-bottom:14px;">
+          <span class="badge badge-blue">${escapeHtml(a.category)}</span>
+          <span class="badge badge-gray">${escapeHtml(a.readTime)}</span>
+        </div>
+        ${a.content.map(p => `<p style="margin:0 0 10px;color:var(--text-secondary);">${escapeHtml(p)}</p>`).join('')}
+        ${a.code ? `<pre style="background:var(--navy-900);color:#E2E8F0;padding:12px;border-radius:8px;overflow-x:auto;font-family:var(--font-mono);font-size:12px;">${escapeHtml(a.code)}</pre>` : ''}
+      `, `
+        <button class="btn btn-secondary" onclick="showToast('Thanks for your feedback!', 'success'); closeModal();">Helpful (👍)</button>
+        <button class="btn btn-primary" onclick="closeModal()">Done Reading</button>
+      `);
+    }
+
+    /* ==========================================================================
+       SCREEN 07 — ADMIN DASHBOARD
+       ========================================================================== */
+    function switchAdminTab(tab) {
+      adminTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.admintab === tab));
+      renderAdmin();
+    }
+
+    function renderAdmin() {
+      const container = document.getElementById('adminTabContent');
+      if (adminTab === 'analytics') {
+        const unassigned = state.tickets.filter(t => t.assignee === 'Unassigned');
+        const agents = state.users.filter(u => u.role !== 'End User').map(u => u.name);
+        container.innerHTML = `
+          <div class="grid-3" style="margin-bottom: 16px;">
+            <div class="kpi-card"><div class="kpi-label">SLA Compliance</div><div class="kpi-value">96.4%</div><div class="kpi-trend">Target: 95.0%</div></div>
+            <div class="kpi-card"><div class="kpi-label">Mean Time to Resolve</div><div class="kpi-value">4.2h</div><div class="kpi-trend">-18% faster vs Nov</div></div>
+            <div class="kpi-card"><div class="kpi-label">Employee CSAT</div><div class="kpi-value">4.8 / 5</div><div class="kpi-trend">Based on 312 surveys</div></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Ticket Assignment Queue</h2><span class="badge badge-amber">${unassigned.length} Unassigned</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>ID</th><th>Subject</th><th>Priority</th><th>Current Assignee</th><th>Assign Agent</th></tr></thead>
+                <tbody>
+                  ${state.tickets.slice(0, 6).map(t => `
+                    <tr>
+                      <td><strong>${escapeHtml(t.id)}</strong></td>
+                      <td>${escapeHtml(t.subject)}</td>
+                      <td>${priorityBadge(t.priority)}</td>
+                      <td>${escapeHtml(t.assignee)}</td>
+                      <td>
+                        <select class="form-control" style="max-width: 180px; padding: 6px 10px;" onchange="adminAssignTicket('${t.id}', this.value)">
+                          <option value="Unassigned">Unassigned</option>
+                          ${agents.map(a => `<option value="${escapeHtml(a)}" ${t.assignee === a ? 'selected' : ''}>${escapeHtml(a)}</option>`).join('')}
+                        </select>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else if (adminTab === 'users') {
+        container.innerHTML = `
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Directory & User Management</h2>
+              <button class="btn btn-primary btn-sm" onclick="openAddUserModal()">+ Add User</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Name</th><th>Email</th><th>Department</th><th>Role</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody>
+                  ${state.users.map((u, idx) => `
+                    <tr>
+                      <td><strong>${escapeHtml(u.name)}</strong></td>
+                      <td>${escapeHtml(u.email)}</td>
+                      <td>${escapeHtml(u.dept)}</td>
+                      <td><span class="badge badge-blue">${escapeHtml(u.role)}</span></td>
+                      <td><span class="badge ${u.status === 'Active' ? 'badge-green' : 'badge-gray'}">${u.status}</span></td>
+                      <td><button class="btn btn-secondary btn-sm" onclick="toggleUserStatus(${idx})">${u.status === 'Active' ? 'Suspend' : 'Activate'}</button></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else if (adminTab === 'services') {
+        container.innerHTML = `
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Catalog Service Management</h2></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>ID</th><th>Service Name</th><th>Category</th><th>SLA</th><th>Visible in Catalog</th></tr></thead>
+                <tbody>
+                  ${state.services.map((s, idx) => `
+                    <tr>
+                      <td><strong>${s.id}</strong></td>
+                      <td>${escapeHtml(s.name)}</td>
+                      <td>${escapeHtml(s.category)}</td>
+                      <td>${escapeHtml(s.sla)}</td>
+                      <td>
+                        <label class="switch">
+                          <input type="checkbox" ${s.active ? 'checked' : ''} onchange="state.services[${idx}].active=this.checked; saveState(); showToast('Service visibility updated');" />
+                          <span class="slider"></span>
+                        </label>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else if (adminTab === 'roles') {
+        container.innerHTML = `
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Access Roles & Permissions Matrix</h2></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Permission</th><th>Global Admin</th><th>IT Agent</th><th>Approver</th><th>End User</th></tr></thead>
+                <tbody>
+                  <tr><td>Submit Service Requests</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+                  <tr><td>Approve Budget / Software</td><td>✓</td><td>—</td><td>✓</td><td>—</td></tr>
+                  <tr><td>Assign & Resolve Tickets</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
+                  <tr><td>Manage Users & System Settings</td><td>✓</td><td>—</td><td>—</td><td>—</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else if (adminTab === 'settings') {
+        container.innerHTML = `
+          <div class="card" style="max-width: 680px;">
+            <div class="card-header"><h2 class="card-title">System Configuration</h2></div>
+            <div class="card-body" style="display: flex; flex-direction: column; gap: 16px;">
+              <div class="form-group" style="margin:0;">
+                <label class="form-label" for="setPortalName">Portal Display Name</label>
+                <input id="setPortalName" type="text" class="form-control" value="${escapeHtml(state.settings.portalName)}" />
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div><strong>Auto-Assign Incoming Tickets</strong><div style="font-size:12px;color:var(--text-muted);">Route new requests to available on-shift agents</div></div>
+                <label class="switch"><input type="checkbox" id="setAutoAssign" ${state.settings.autoAssign ? 'checked' : ''} /><span class="slider"></span></label>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div><strong>Maintenance Mode Banner</strong><div style="font-size:12px;color:var(--text-muted);">Display scheduled maintenance notice to users</div></div>
+                <label class="switch"><input type="checkbox" id="setMaint" ${state.settings.maintenanceMode ? 'checked' : ''} /><span class="slider"></span></label>
+              </div>
+              <div style="display:flex;justify-content:flex-end;">
+                <button class="btn btn-primary" onclick="saveAdminSettings()">Save Settings</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function adminAssignTicket(ticketId, agent) {
+      const t = state.tickets.find(x => x.id === ticketId);
+      if (!t) return;
+      t.assignee = agent;
+      t.updated = new Date().toISOString().slice(0, 16).replace('T', ' ');
+      saveState();
+      renderAdmin();
+      showToast(`${ticketId} assigned to ${agent}`, 'success');
+    }
+
+    function toggleUserStatus(idx) {
+      const u = state.users[idx];
+      u.status = u.status === 'Active' ? 'Suspended' : 'Active';
+      saveState();
+      renderAdmin();
+      showToast(`${u.name} is now ${u.status}`);
+    }
+
+    function openAddUserModal() {
+      openModal('Add Enterprise User', `
+        <div class="form-group"><label class="form-label">Full Name</label><input id="newUserName" class="form-control" placeholder="e.g., Jordan Lee" /></div>
+        <div class="form-group"><label class="form-label">Corporate Email</label><input id="newUserEmail" class="form-control" placeholder="jordan.lee@nexusit.demo" /></div>
+        <div class="form-group"><label class="form-label">Role</label>
+          <select id="newUserRole" class="form-control"><option>End User</option><option>IT Agent</option><option>Approver</option><option>Global Admin</option></select>
+        </div>
+      `, `
+        <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="createDemoUser()">Create User</button>
+      `);
+    }
+
+    function createDemoUser() {
+      const name = document.getElementById('newUserName').value.trim();
+      const email = document.getElementById('newUserEmail').value.trim();
+      const role = document.getElementById('newUserRole').value;
+      if (!name || !email) { showToast('Name and email are required', 'error'); return; }
+      state.users.push({ id: 'USR-' + (state.users.length + 1), name, email, role, dept: 'Enterprise IT', status: 'Active' });
+      saveState();
+      closeModal();
+      renderAdmin();
+      showToast(`Added ${name} (${role})`, 'success');
+    }
+
+    function saveAdminSettings() {
+      state.settings.portalName = document.getElementById('setPortalName').value.trim() || 'NexusIT Enterprise Portal';
+      state.settings.autoAssign = document.getElementById('setAutoAssign').checked;
+      state.settings.maintenanceMode = document.getElementById('setMaint').checked;
+      saveState();
+      showToast('System settings saved locally', 'success');
+    }
+
+    /* ==========================================================================
+       INITIALIZATION
+       ========================================================================== */
+    function renderCurrentScreen() {
+      if (currentScreen === 'dashboard') renderDashboard();
+      else if (currentScreen === 'catalog') renderCatalog();
+      else if (currentScreen === 'tickets') renderTicketsTable();
+      else if (currentScreen === 'ticket-detail') renderTicketDetail();
+      else if (currentScreen === 'kb') renderKB();
+      else if (currentScreen === 'admin') renderAdmin();
+    }
+
+    function renderAll() {
+      renderNotifications();
+      renderCurrentScreen();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme(state.theme || 'light');
+      renderAll();
+    });
+  </script>
+</body>
+</html>
